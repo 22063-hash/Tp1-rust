@@ -1,3 +1,5 @@
+mod parser;
+
 fn main() {
-    println!("Hello, world!");
+    println!("TP1 Secure Log Analyzer");
 }
