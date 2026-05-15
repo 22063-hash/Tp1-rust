@@ -1,0 +1,177 @@
+Contenu
+Programming with Rust
+
+TP1 – Secure Log Analyzer in Rust
+
+Student Name: HAwa Blal
+Matricule: 22063
+
+GitHub Repository:
+url:
+
+
+2. Objective
+Contenu
+
+The objective of this project is to develop a small defensive security tool in Rust.
+
+The program analyzes SSH authentication logs and detects failed login attempts.
+
+The tool extracts suspicious IP addresses and targeted usernames while safely handling malformed log lines.
+
+Log analysis is important in cybersecurity because it helps identify brute-force attacks and suspicious authentication activity.
+
+3. Environment
+Contenu
+Docker Compose commands
+docker compose up -d --build
+docker compose exec rustlab bash
+cd /workspace/tp1_log_analyzer
+Rust environment
+
+Ajouter :
+
+rustc --version
+cargo --version
+cargo clippy --version
+cargo fmt --version
+
+Tu peux mettre screenshot ou texte.
+
+Project path
+/workspace/tp1_log_analyzer
+
+
+4. Implementation
+
+4.1 Data model
+Ajouter code snippet
+pub struct FailedLogin {
+    pub user: String,
+    pub ip: String,
+}
+Explication
+
+The FailedLogin struct stores information about a failed SSH authentication attempt.
+
+4.2 ParseOutcome enum
+Code
+pub enum ParseOutcome {
+    Failed(FailedLogin),
+    Ignored,
+    Malformed,
+}
+Explication
+
+The enum is used to classify parsed log lines safely.
+
+4.3 Parser function
+Ajouter partie du code :
+pub fn parse_line(line: &str)
+Expliquer
+détecte failed login ;
+extrait username ;
+extrait IP ;
+ignore accepted login ;
+malformed sans crash.
+4.4 Statistics functions
+Ajouter :
+HashMap
+
+et :
+
+count_by_ip()
+count_by_user()
+Expliquer
+
+HashMap is used to count failed login attempts by IP address and username.
+
+4.5 Command-line interface
+Expliquer
+lecture arguments ;
+lecture fichier ;
+affichage résumé ;
+gestion erreurs proprement.
+5. Execution Evidence
+
+
+
+Ajouter screenshots.
+
+Screenshot 1
+cargo run
+
+Commande :
+
+cargo run -- samples/auth_sample.log
+
+Nom image :
+
+01_cargo_run.png
+
+Screenshot 2
+Output complet
+
+Montrer :
+
+TP1 Secure Log Analyzer
+
+Summary:
+.
+
+04_expected_output.png
+Screenshot 3
+cargo test
+cargo test
+
+
+
+02_cargo_test.png
+
+
+Screenshot 4
+cargo clippy
+cargo clippy -- -D warnings
+
+
+
+03_cargo_clippy.png
+
+
+6. Discussion
+
+
+The parser handles malformed log lines safely without crashing.
+
+Rust Result and Option types improve reliability and defensive programming.
+
+The application avoids uncontrolled panic situations in the main execution path.
+
+Possible future improvements:
+
+CSV export;
+top N filtering;
+repeated attack detection;
+support for more SSH log formats.
+
+
+7. Conclusion
+
+
+This project successfully implemented a secure log analyzer in Rust.
+
+The application can:
+
+parse SSH authentication logs;
+detect failed login attempts;
+aggregate suspicious activity;
+handle malformed lines safely.
+
+The project provided practical experience with:
+
+Rust structs and enums;
+file processing;
+HashMap aggregation;
+defensive parsing;
+unit testing;
+command-line applications.
